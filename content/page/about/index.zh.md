@@ -11,7 +11,8 @@ menu:
 &emsp;&emsp;这里是[Ranch](https://github.com/Ranch007)的个人站点，托管在GitHub上。
 
 &emsp;&emsp;这个博客是我的数字小花园，承载着我内心的宁静。不追求更新频率，只记录一些自己瞎折腾的笔记，不辜负与计算机的相遇。
-> “Simplicity is prerequisite for reliability”
+> "Simple is better than complex.Complex is better than complicated."
+> “简单胜于复杂，复杂胜于凌乱。”
 
 ---
 # 👨‍💻关于本人
