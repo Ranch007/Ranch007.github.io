@@ -11,45 +11,6 @@ media:
     rename: random
 
 content:
-  # Hugo uses Chinese for unsuffixed pages too. Keep both home files explicit.
-  - name: home
-    label: 中文首页
-    type: file
-    path: content/_index.zh.md
-    fields:
-      - name: menu
-        label: 导航菜单
-        type: object
-        fields:
-          - name: main
-            type: object
-            fields:
-              - { name: name, label: 菜单名称, type: string }
-              - { name: weight, label: 排序权重, type: number }
-              - name: params
-                type: object
-                fields:
-                  - { name: icon, label: 图标, type: string }
-
-  - name: home_default
-    label: 首页（无语言后缀）
-    type: file
-    path: content/_index.md
-    fields:
-      - name: menu
-        label: 导航菜单
-        type: object
-        fields:
-          - name: main
-            type: object
-            fields:
-              - { name: name, label: 菜单名称, type: string }
-              - { name: weight, label: 排序权重, type: number }
-              - name: params
-                type: object
-                fields:
-                  - { name: icon, label: 图标, type: string }
-
   - name: posts
     label: 文章
     type: collection
@@ -156,3 +117,144 @@ content:
         fields:
           - { name: background, label: 背景色, type: string }
           - { name: color, label: 文字颜色, type: string }
+
+  - name: website
+    label: 网站设置
+    type: group
+    items:
+      - name: site_config
+        label: 基本信息、主题与链接
+        type: file
+        path: hugo.yaml
+        format: yaml
+        fields:
+          - name: languages
+            label: 博客标题
+            type: object
+            fields:
+              - name: zh
+                label: 简体中文
+                type: object
+                fields:
+                  - { name: title, label: 网站标题与首页欢迎语, type: string, required: true }
+          - { name: copyright, label: 页脚版权署名, type: string }
+          - name: pagination
+            label: 分页
+            type: object
+            fields:
+              - { name: pagerSize, label: 每页文章数, type: number, required: true }
+          - name: params
+            label: 主题设置
+            type: object
+            fields:
+              - name: sidebar
+                label: 个人资料
+                type: object
+                fields:
+                  - { name: displayName, label: 侧栏昵称, type: string }
+                  - { name: avatar, label: 头像网址或 assets 下的路径, type: string }
+                  - { name: emoji, label: 头像角标, type: string }
+                  - { name: subtitle1, label: 简介第一行, type: string }
+                  - { name: subtitle2, label: 简介第二行, type: string }
+                  - { name: compact, label: 紧凑侧栏, type: boolean }
+              - name: colorScheme
+                label: 配色
+                type: object
+                fields:
+                  - { name: toggle, label: 显示深色模式开关, type: boolean }
+                  - name: default
+                    label: 默认模式（自动、浅色、深色）
+                    type: select
+                    options: { values: [auto, light, dark] }
+              - name: article
+                label: 文章显示
+                type: object
+                fields:
+                  - { name: toc, label: 显示目录, type: boolean }
+                  - { name: readingTime, label: 显示阅读时长, type: boolean }
+                  - { name: math, label: 默认启用数学公式, type: boolean }
+                  - name: license
+                    label: 转载说明
+                    type: object
+                    fields:
+                      - { name: enabled, label: 显示授权信息, type: boolean }
+                      - { name: default, label: 默认授权说明, type: text }
+              - name: footer
+                label: 页脚
+                type: object
+                fields:
+                  - { name: since, label: 版权起始年份, type: number }
+                  - { name: customText, label: 页脚说明, type: text }
+          - name: menu
+            label: 社交链接和导航
+            type: object
+            fields:
+              - name: social
+                label: 社交链接
+                description: 支持网址、mailto 邮箱链接和站内路径。
+                type: object
+                list: true
+                fields:
+                  - { name: identifier, label: 唯一标识（如 github）, type: string, required: true }
+                  - { name: name, label: 名称, type: string, required: true }
+                  - { name: url, label: 链接地址, type: string, required: true }
+                  - { name: weight, label: 排序权重（小的在前）, type: number }
+                  - name: params
+                    label: 显示选项
+                    type: object
+                    fields:
+                      - { name: icon, label: Stack 图标名, type: string }
+              - name: main
+                label: 额外导航链接
+                description: 已有页面的导航请在独立页面中修改，主页请在首页导航中修改。
+                type: object
+                list: true
+                fields:
+                  - { name: identifier, label: 唯一标识（如 github）, type: string, required: true }
+                  - { name: name, label: 名称, type: string, required: true }
+                  - { name: url, label: 链接地址, type: string, required: true }
+                  - { name: weight, label: 排序权重（小的在前）, type: number }
+                  - name: params
+                    label: 显示选项
+                    type: object
+                    fields:
+                      - { name: icon, label: Stack 图标名, type: string }
+                      - { name: newTab, label: 新窗口打开, type: boolean }
+
+      - name: home
+        label: 首页导航
+        type: file
+        path: content/_index.zh.md
+        fields:
+          - name: menu
+            label: 导航菜单
+            type: object
+            fields:
+              - name: main
+                type: object
+                fields:
+                  - { name: name, label: 菜单名称, type: string }
+                  - { name: weight, label: 排序权重, type: number }
+                  - name: params
+                    type: object
+                    fields:
+                      - { name: icon, label: 图标, type: string }
+
+      - name: home_default
+        label: 备用首页（无语言后缀）
+        type: file
+        path: content/_index.md
+        fields:
+          - name: menu
+            label: 导航菜单
+            type: object
+            fields:
+              - name: main
+                type: object
+                fields:
+                  - { name: name, label: 菜单名称, type: string }
+                  - { name: weight, label: 排序权重, type: number }
+                  - name: params
+                    type: object
+                    fields:
+                      - { name: icon, label: 图标, type: string }

@@ -49,6 +49,7 @@ params:
     lastUpdated: 2006-01-02 15:04
 
   sidebar:
+    displayName: Ranch
     compact: false
     emoji:
     subtitle1: 知是行之始
