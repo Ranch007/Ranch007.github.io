@@ -1,6 +1,14 @@
 media:
-  input: static/uploads
-  output: /uploads
+  - name: shared
+    label: 公共媒体
+    input: static/uploads
+    output: /uploads
+  - name: posts_uploads
+    label: 文章图片（待归档）
+    input: cms-uploads
+    output: /cms-uploads
+    extensions: [png, jpg, jpeg, webp, gif, avif]
+    rename: random
 
 content:
   # Hugo uses Chinese for unsuffixed pages too. Keep both home files explicit.
@@ -57,13 +65,21 @@ content:
       - { name: description, label: 摘要, type: text }
       - { name: date, label: 发布时间, type: date, required: true, options: { time: true } }
       - { name: draft, label: 草稿（发布前关闭）, type: boolean, default: true }
-      - { name: image, label: 封面路径, type: string, description: "例如 cover.jpg 或 /uploads/cover.jpg" }
+      - name: image
+        label: 文章封面
+        type: image
+        options: { media: posts_uploads }
+        description: 保存后自动归档到文章目录，重新编辑前请刷新页面。
       - { name: categories, label: 分类, type: string, list: true }
       - { name: tags, label: 标签, type: string, list: true }
       - { name: math, label: 数学公式, type: boolean }
       - { name: license, label: 授权协议, type: string }
       - { name: hidden, label: 从列表隐藏, type: boolean }
-      - { name: body, label: 正文, type: rich-text }
+      - name: body
+        label: 正文
+        type: rich-text
+        options: { media: posts_uploads }
+        description: 支持粘贴或拖入图片。归档后可在来源模式查看相对路径。
 
   - name: pages
     label: 独立页面
@@ -101,7 +117,7 @@ content:
           - { name: website, label: 网址, type: string }
           - { name: image, label: 图标地址, type: string }
       - { name: comments, label: 允许评论, type: boolean }
-      - { name: body, label: 正文, type: rich-text }
+      - { name: body, label: 正文, type: rich-text, options: { media: shared } }
 
   - name: categories
     label: 分类

@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   deploy:
+    concurrency: deploy-main
     runs-on: ubuntu-latest
     steps:
         - name: Checkout
@@ -32,20 +33,17 @@ jobs:
         - name: Install Pillow
           run: pip install Pillow
 
+        - name: Bundle article images
+          run: |
+            python scripts/bundle_images.py
+            git add -A -- content/post
+            if [ -n "$(git ls-files -- cms-uploads)" ]; then
+              git add -u -- cms-uploads
+            fi
+
+        # Compress only for deployment, keeping originals in the source branch.
         - name: Compress Images
           run: python scripts/compress-images.py
-
-        - name: Commit Compressed Images
-          run: |
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A
-            if git diff --staged --quiet; then
-              echo "没有需要压缩的图片"
-            else
-              git commit -m "[compress] 自动压缩图片"
-              echo "compressed=true" >> $GITHUB_ENV
-            fi
 
         - name: Setup Hugo
           uses: peaceiris/actions-hugo@v3
@@ -64,6 +62,15 @@ jobs:
           run: |
             sass --version
             hugo
+
+        - name: Save article bundles
+          run: |
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "github-actions[bot]@users.noreply.github.com"
+              git commit -m "Archive Pages CMS images in Hugo page bundles"
+              git push origin HEAD:main
+            fi
 
         - name: Deploy Web
           uses: peaceiris/actions-gh-pages@v4
