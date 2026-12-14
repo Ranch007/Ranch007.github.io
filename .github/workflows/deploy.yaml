@@ -63,7 +63,7 @@ jobs:
         - name: Build Web
           run: |
             sass --version
-            hugo -D
+            hugo
 
         - name: Deploy Web
           uses: peaceiris/actions-gh-pages@v4
