@@ -12,6 +12,7 @@ menu:
 
 &emsp;&emsp;这个博客是我的数字小花园，承载着我内心的宁静。不追求更新频率，只记录一些自己瞎折腾的笔记，不辜负与计算机的相遇。
 > "Simple is better than complex.Complex is better than complicated."
+> 
 > “简单胜于复杂，复杂胜于凌乱。”
 
 ---
