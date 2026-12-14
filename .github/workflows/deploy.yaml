@@ -50,11 +50,20 @@ jobs:
         - name: Setup Hugo
           uses: peaceiris/actions-hugo@v3
           with:
-              hugo-version: "0.162.0"
-              extended: true
+              hugo-version: "0.172.2"
+
+        - name: Install Dart Sass
+          env:
+            SASS_VERSION: "1.109.0"
+          run: |
+            curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tar.gz"
+            tar -xzf "$RUNNER_TEMP/sass.tar.gz" -C "$RUNNER_TEMP"
+            echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
         - name: Build Web
-          run: hugo -D
+          run: |
+            sass --version
+            hugo -D
 
         - name: Deploy Web
           uses: peaceiris/actions-gh-pages@v4
