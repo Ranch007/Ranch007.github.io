@@ -11,11 +11,11 @@ comments: false
 ---
 ## 关于本站
 
-这里是 Ranch 的一方小天地，收纳一些日常所思、读书笔记和零星的感悟。这个小站用 \[Hugo\]([https://gohugo.io/](https://gohugo.io/)) 和 \[Stack\]([https://stack.jimmycai.com/](https://stack.jimmycai.com/)) 搭建，托管在 GitHub Pages 上。
+这里是 Ranch 的一方小天地，收纳一些日常所思、读书笔记和零星的感悟。这个小站用 [Hugo](https://gohugo.io/) 和 [Stack](https://stack.jimmycai.com/) 搭建，托管在 GitHub Pages 上。
 
-如果你是来找以前那些折腾电脑、搭博客的笔记，它们搬去了\[我的技术博客\]([https://www.ranch007.top/)。](https://www.ranch007.top/)。)
+如果你是来找以前那些折腾电脑、搭博客的笔记，它们搬去了我的[技术博客](https://www.ranch007.top/)。
 
-&gt; 人生真正的意义在自己的心里，在独立性、明确的主体性上谈自己的人生。
+> 人生真正的意义在自己的心里，在独立性、明确的主体性上谈自己的人生。
 
 ## 关于本人
 
@@ -31,14 +31,14 @@ comments: false
 
 有时是读完一本书以后留下的几句话，有时是一件事过去很久，回头再看，才想明白的一点道理。趁着还记得，就写在这里。
 
-第一次来，可以从\[首页\](/)随便翻翻。想按时间找文章，可以看看\[归档\](/archives/)，也可以按\[标签\](/tags/)浏览。
+第一次来，可以从[首页](https://ranch007.github.io/)随便翻翻。想按时间找文章，可以看看[归档](https://ranch007.github.io/archives/)，也可以按[标签](https://ranch007.github.io/tags/)浏览。
 
 ## 如何联系我
 
-欢迎在文章下面评论，或者到\[留言板\](/talk/)给我留言。你也可以在 \[GitHub\]([https://github.com/Ranch007](https://github.com/Ranch007)) 找到我。
+欢迎在文章下面评论，或者到[留言板](https://ranch007.github.io/talk/)给我留言。你也可以在 [GitHub](https://github.com/Ranch007) 找到我。
 
 ## 版权与转载
 
-除另有说明外，本站原创文章采用\[署名—非商业性使用—禁止演绎 4.0 国际许可（CC BY-NC-ND 4.0）\]([https://creativecommons.org/licenses/by-nc-nd/4.0/)。](https://creativecommons.org/licenses/by-nc-nd/4.0/)。)
+除另有说明外，本站原创文章采用[\[署名—非商业性使用—禁止演绎 4.0 国际许可（CC BY-NC-ND 4.0）](https://creativecommons.org/licenses/by-nc-nd/4.0/)。
 
-转载时请注明出处并附上原文链接。如需商业使用或修改内容，请先联系我。
+🔔转载时请注明出处并附上原文链接。如需商业使用或修改内容，请先联系我。
