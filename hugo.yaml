@@ -23,9 +23,7 @@ params:
       default: 根据CC BY-NC-SA 4.0协议授权，转载请在留言板告知🔔
   footer:
     since: 2024
-    customText: |-
-      🤝本博客仅用于记录个人学习和成长。所有内容仅为个人观点，不代表任何团体或组织的立场。
-      如有疑问欢迎联系！
+    customText: 🤝本博客仅用于记录个人学习和成长。所有内容仅为个人观点，不代表任何团体或组织的立场。如有疑问欢迎联系！
 menu:
   social:
     - identifier: github
