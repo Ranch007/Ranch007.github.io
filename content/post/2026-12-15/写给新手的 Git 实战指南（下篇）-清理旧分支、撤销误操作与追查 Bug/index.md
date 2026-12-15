@@ -17,7 +17,7 @@ tags: ["Git", "GitHub", "Rin", "开源协作"]
 
 下面的 `origin` 指我的 Fork，`upstream` 指官方仓库。需要查具体命令时，也可以直接跳到[撤销与恢复](#undo)或[日常速查表](#quick)。
 
-## 13｜五条分支摆在面前，哪些可以清理？ {#cleanup}
+## 01｜五条分支摆在面前，哪些可以清理？ {#cleanup}
 
 先看一眼 [GitHub 上的分支列表](https://github.com/Ranch007/Rin/branches)。加上主分支和修复 Windows 测试的分支，一共五条。上篇的终端截图里却还有一条 `backup/before-upstream-update`。多出来的这条是怎么回事？
 
@@ -112,7 +112,7 @@ git branch --merged upstream/main --format="%(refname:short) %(committerdate:sho
 
 从候选清单里排除主分支、长期保留的个人定制分支，以及仍在审核或使用中的分支。假如最后只剩两条确定能删的，写在同一条命令后面就行，`git branch -d fix/done-a fix/done-b`。
 
-## 14｜说“撤销”的时候，我想保留什么？
+## 02｜说“撤销”的时候，我想保留什么？ {#undo}
 
 有时候我对 AI 说“刚才那步撤一下”，心里想的其实是把选错的文件从提交清单里拿出来，文件里的代码还得留着。可要是把这句话理解成“把刚才写的代码也删掉”，结果就完全不同了。碰到这种情况，先看看修改到了哪一步。
 
@@ -192,7 +192,7 @@ git reflog show main --date=local
 
 还有一点和我的博客有关。即使把 Rin 的代码退回昨天，Cloudflare D1 里的数据和 R2 里的图片也不会跟着回到昨天。遇到线上问题，得先弄清楚变的是代码、配置，还是存进去的数据。
 
-## 15｜沿着历史查一个 Bug，别只看最后改过文件的人
+## 03｜沿着历史查一个 Bug，别只看最后改过文件的人
 
 上面找的是自己刚刚删掉的提交。要是连问题从什么时候开始的都不知道，又该从哪里查？拿网站图标来说，我手头最明确的线索只有一个地址，`/favicon.ico`。我想知道它是什么时候加进去的，当时又为什么这样写。
 
@@ -241,7 +241,7 @@ Git 会切到中间某个版本。目标故障复现就标 `git bisect bad`，�
 
 找到首个异常提交后用 `git show` 查看前后变化，记下哈希，执行 `git bisect reset` 回到原来的位置。对于图标刷新，还需要固定浏览器、缓存和上传步骤，否则每次观察的条件都不同，二分得到的结论很难信任。
 
-## 16｜终端报错时，先读它在保护什么
+## 04｜终端报错时，先读它在保护什么
 
 终端里有些提示看起来很像报错，其实只是告诉我当前处于什么状态。比如为了查看旧版本而进入 `detached HEAD`，完全可以继续看代码。下面保留了英文提示里最容易认出来的几个词，方便直接搜索。
 
@@ -258,13 +258,13 @@ Git 会切到中间某个版本。目标故障复现就标 `git bisect bad`，�
 | `divergent branches` | `git log --graph --oneline --all -20` | 先 fetch 再明确选 merge 或 rebase。真正分叉时 `--ff-only` 会拒绝 |
 | `detached HEAD` | `git status -sb` | 查看历史时正常。若在此处做了值得保存的提交，离开前用 `git switch -c rescue/detached` |
 | `refusing to merge unrelated histories` | 核对两个仓库地址和 `git merge-base HEAD upstream/main` | 先排查克隆错仓库、独立初始化和浅克隆。常见做法是重新克隆正确仓库再迁移自己的修改 |
-| `branch is not fully merged` | 检查跟踪目标、官方合并结果和剩余提交 | 按第 13 节确认是否 squash、是否遗漏提交，再决定保留或删除 |
+| `branch is not fully merged` | 检查跟踪目标、官方合并结果和剩余提交 | 按第 1 节确认是否 squash、是否遗漏提交，再决定保留或删除 |
 | `CONFLICT (content)` | `git status`、`git diff --name-only --diff-filter=U` | 查看两边的意图，解决后执行当前操作对应的 continue |
 | `LF will be replaced by CRLF` | `git ls-files --eol -- client/index.html`、仓库的 `.gitattributes` | 通常是换行转换提示。先查团队规则，避免让一次功能修复夹带全仓换行变更 |
 
 把报错交给 AI 时，除了最后那行红字，我还会带上刚才执行的命令、当前分支，以及第一条出错的提示。比如同样是“推不上去”，没权限写官方仓库和个人分支落后远端，处理起来就是两回事。贴终端输出前，记得把地址里的令牌和私人路径遮掉。
 
-## 17｜日常 Git 工作流与命令速查 {#quick}
+## 05｜日常 Git 工作流与命令速查 {#quick}
 
 这张表按平时要做的事来查。先找到左边那一行，核对中间一列，再看右边的命令。`分支名`、`文件` 和 `提交号` 都要换成自己的。
 
