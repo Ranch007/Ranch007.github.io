@@ -35,7 +35,7 @@ comments: false
 
 ## 如何联系我
 
-欢迎在文章下面评论，或者到[留言板](https://ranch007.github.io/talk/)给我留言。你也可以在 [GitHub](https://github.com/Ranch007) 找到我。
+欢迎在文章下面评论，或者到[留言板](https://ranch007.github.io/talk/)给我留言。你也可以发邮件给我。
 
 ## 版权与转载
 
