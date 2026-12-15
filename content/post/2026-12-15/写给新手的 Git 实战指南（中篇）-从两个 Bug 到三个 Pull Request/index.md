@@ -1,5 +1,5 @@
 ---
-title: "写给新手的 Git 实战指南（中篇）｜从两个 Bug 到三个 Pull Request"
+title: "写给新手的 Git 实战指南（中篇）"
 slug: "2026-12-15-git-rin-2"
 description: "修网站图标时遇到 Windows 测试失败，如何切换任务、分开提交、处理 PR 更新与冲突。"
 date: "2026-12-15T08:01:00+08:00"
