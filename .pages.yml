@@ -1,3 +1,7 @@
+settings:
+  content:
+    merge: true
+
 media:
   - name: shared
     label: 公共媒体

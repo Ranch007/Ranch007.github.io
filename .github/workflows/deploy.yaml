@@ -63,6 +63,13 @@ jobs:
             sass --version
             hugo
 
+        - name: Verify rendered homepage
+          run: |
+            if ! grep -qi '<article' public/index.html; then
+              echo "::error::Homepage has no articles. Check theme and language settings in hugo.yaml before deploying."
+              exit 1
+            fi
+
         - name: Save article bundles
           run: |
             if ! git diff --cached --quiet; then
