@@ -4,7 +4,7 @@ slug: "2026-12-15-git-rin-3"
 description: "从五条真实分支判断哪些能删，再看如何恢复提交、追踪历史、读懂常见 Git 报错。"
 date: "2026-12-15T08:02:00+08:00"
 hidden: false
-draft: true
+draft: false
 categories: ["博客与建站"]
 tags: ["Git", "GitHub", "Rin", "开源协作"]
 ---

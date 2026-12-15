@@ -4,7 +4,7 @@ slug: "2026-12-15-git-rin-2"
 description: "修网站图标时遇到 Windows 测试失败，如何切换任务、分开提交、处理 PR 更新与冲突。"
 date: "2026-12-15T08:01:00+08:00"
 hidden: false
-draft: true
+draft: false
 categories: ["博客与建站"]
 tags: ["Git", "GitHub", "Rin", "开源协作"]
 ---

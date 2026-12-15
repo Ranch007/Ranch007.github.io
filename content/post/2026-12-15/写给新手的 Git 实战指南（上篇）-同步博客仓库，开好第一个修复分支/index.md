@@ -4,7 +4,7 @@ slug: "2026-12-15-git-rin"
 description: "从 Ranch007/Rin 领先官方的七个提交出发，读懂 Fork、远端、同步、分支和暂存区。"
 date: "2026-12-15T08:00:00+08:00"
 hidden: false
-draft: true
+draft: false
 categories: ["博客与建站"]
 tags: ["Git", "GitHub", "Rin", "开源协作"]
 ---
