@@ -1,54 +1,44 @@
 ---
 title: 关于
-slug: "about"
+slug: about
 date: 2024-10-15
 menu:
-    main: 
-        weight: -90
-        params:
-            icon: user
+  main:
+    weight: -90
+    params:
+      icon: user
+comments: false
 ---
-&emsp;&emsp;这里是[Ranch](https://github.com/Ranch007)的个人站点，托管在GitHub上。
+## 关于本站
 
-&emsp;&emsp;这个博客是我的数字小花园，承载着我内心的宁静。不追求更新频率，只记录一些自己瞎折腾的笔记，不辜负与计算机的相遇。
-> "Simple is better than complex.Complex is better than complicated."
-> 
-> “简单胜于复杂，复杂胜于凌乱。”
+这里是 Ranch 的一方小天地，收纳一些日常所思、读书笔记和零星的感悟。这个小站用 \[Hugo\]([https://gohugo.io/](https://gohugo.io/)) 和 \[Stack\]([https://stack.jimmycai.com/](https://stack.jimmycai.com/)) 搭建，托管在 GitHub Pages 上。
 
----
-# 👨‍💻关于本人
+如果你是来找以前那些折腾电脑、搭博客的笔记，它们搬去了\[我的技术博客\]([https://www.ranch007.top/)。](https://www.ranch007.top/)。)
+
+&gt; 人生真正的意义在自己的心里，在独立性、明确的主体性上谈自己的人生。
+
+## 关于本人
 
 千禧年人，因为一部小说与计算机结缘。
 
-选了计算机专业，课程主要是计算机网络和路由与交换。~~当时并不喜欢，却意外学的不错，后来找到原因是喜欢敲键盘~~还开设了Linux，Python，一直在用仅限在用。
+后来选了计算机专业，主要学计算机网络和路由与交换，也接触了 Linux 和 Python。\~\~当时并不喜欢数通，却意外学得不错，后来发现可能是因为喜欢敲键盘。\~\~
 
-后来又主动接触了网安，见猎心喜，却始终只是刚入门甚至自我感觉只是踏进去半只脚。又因为种种原因，老是拾起又搁置，现在是埋在心底的一个“黑客”梦。
+再后来又对网络安全感兴趣，时不时拾起来，学着学着又搁下了。说是入了门，自己总觉得才踏进去半只脚。心底那个“黑客”梦，未来某一天说不定还会重燃。
 
-发现好玩的项目会点个⭐拉下来玩，以后会继续折腾下去，这是我解压放松的娱乐方式。
+看到好玩的开源项目，还是会点个 ⭐，下载下来折腾折腾。这是我解压放松的一种方式。
 
-有一日也可能会重燃我的梦！
+## 这里会有什么
 
-# 📝关于内容
+有时是读完一本书以后留下的几句话，有时是一件事过去很久，回头再看，才想明白的一点道理。趁着还记得，就写在这里。
 
-这里主要是我折腾时留下的笔记和碎碎念。
+第一次来，可以从\[首页\](/)随便翻翻。想按时间找文章，可以看看\[归档\](/archives/)，也可以按\[标签\](/tags/)浏览。
 
-内容偏向实用向、记录向，可能包括：
+## 如何联系我
 
-- 计算机网络、路由与交换相关的学习笔记
-- Linux 与 Python 的使用与小实验
-- 网安入门路上的零散思考与踩坑记录
-- 发现有趣项目后的尝试与复盘
-- ......
+欢迎在文章下面评论，或者到\[留言板\](/talk/)给我留言。你也可以在 \[GitHub\]([https://github.com/Ranch007](https://github.com/Ranch007)) 找到我。
 
-不追求更新频率，也不保证内容的系统性。只是把那些“玩着玩着就记下来了”的东西放在这里，方便以后回头看看。
+## 版权与转载
 
-如果碰巧对你有一点点帮助，那就是额外的收获了。
+除另有说明外，本站原创文章采用\[署名—非商业性使用—禁止演绎 4.0 国际许可（CC BY-NC-ND 4.0）\]([https://creativecommons.org/licenses/by-nc-nd/4.0/)。](https://creativecommons.org/licenses/by-nc-nd/4.0/)。)
 
-# 🏡关于本站
-
-- 博客框架：[Hugo](https://gohugo.io/)
-- 博客主题：[Stack](https://stack.jimmycai.com/)
-- 托管部署：[GitHub](https://www.github.com/Ranch007)
-- 评论系统：[Giscus](https://giscus.app/zh-CN)
-- 版权声明：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
+转载时请注明出处并附上原文链接。如需商业使用或修改内容，请先联系我。
