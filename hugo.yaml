@@ -42,7 +42,7 @@ params:
 
   footer:
     since: 2024
-    customText: 🤝本博客仅用于记录个人学习和成长。所有内容仅为个人观点，不代表任何团体或组织的立场。如有疑问欢迎联系！
+    customText: 🤝 本博客仅记录个人学习与成长，不代表任何组织立场。如有疑问，欢迎交流指正！
 
   dateFormat:
     published: 2006-01-02
