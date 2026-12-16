@@ -2,7 +2,7 @@ baseurl: https://ranch007.github.io
 locale: zh
 theme: hugo-theme-stack
 title:
-copyright: Ranch's Blog
+copyright: Ranch’s Planet
 
 # Theme i18n support
 # Available values: ar, bn, ca, de, el, en, es, fr, hu, id, it, ja, ko, nl, pt-br, th, uk, zh, zh-hant-hk, zh-hant-tw
@@ -15,7 +15,7 @@ hasCJKLanguage: true
 languages:
   zh:
     label: 简体中文
-    title: Ranch's Blog
+    title: Ranch’s Planet
     weight: 1
 
 services:
@@ -37,8 +37,8 @@ params:
   mainSections:
     - post
   rssFullContent: true
-  favicon: img/favicon.ico
-  # favicon 现从 assets 目录读取，例如 assets/img/favicon.ico -> img/favicon.ico（不要加前导 /）
+  favicon: img/planet.png
+  # favicon 现从 assets 目录读取，例如 assets/img/planet.png -> img/planet.png（不要加前导 /）
 
   footer:
     since: 2024
@@ -49,7 +49,7 @@ params:
     lastUpdated: 2006-01-02 15:04
 
   sidebar:
-    displayName: Ranch
+    displayName: Ranch’s Planet
     compact: false
     emoji:
     subtitle1: 知是行之始
