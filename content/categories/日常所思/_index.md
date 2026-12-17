@@ -1,6 +1,6 @@
 ---
-title: "网络安全"
-slug: "网络安全"
+title: "日常所思"
+slug: "日常所思"
 weight: 2
 description:
 image: cover.png

@@ -1,6 +1,6 @@
 ---
-title: "网络工程"
-slug: "网络工程"
+title: "读书笔记"
+slug: "读书笔记"
 weight: 1
 description:
 image: cover.png

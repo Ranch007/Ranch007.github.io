@@ -1,6 +1,6 @@
 ---
-title: "环境部署"
-slug: "环境部署"
+title: "零星感悟"
+slug: "零星感悟"
 weight: 3
 description:
 image: cover.png
