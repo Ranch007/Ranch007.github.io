@@ -49,13 +49,13 @@ params:
     lastUpdated: 2006-01-02 15:04
 
   sidebar:
-    displayName: Ranch’s Planet
+    displayName: Ranch
     compact: false
     emoji:
     subtitle1: 自得欢喜，
     subtitle2: 亦予人温柔
 
-    avatar: https://github.com/Ranch007.png
+    avatar: img/sidebar-avatar.jpg
 
   article:
     math: false

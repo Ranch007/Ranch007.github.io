@@ -9,7 +9,7 @@ math:
 license: 
 hidden: false
 draft: false 
-categories: ["网络工程"]
+categories: ["旧文归档"]
 tags: ["HCIA", "TCP/IP"]
 
 ---

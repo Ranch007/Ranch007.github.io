@@ -8,7 +8,7 @@ math:
 license: 
 hidden: false
 draft: false 
-categories: ["环境部署"]
+categories: ["旧文归档"]
 tags: ["Windows", "VS Code", "C/C++"]
 ---
 

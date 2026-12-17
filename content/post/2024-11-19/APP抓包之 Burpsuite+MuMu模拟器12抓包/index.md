@@ -9,7 +9,7 @@ math:
 license: 
 hidden: false
 draft: false 
-categories: ["网络安全"]
+categories: ["旧文归档"]
 tags: ["BurpSuite", "Android", "抓包"]
 
 ---

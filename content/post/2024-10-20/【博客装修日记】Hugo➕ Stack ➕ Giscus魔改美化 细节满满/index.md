@@ -9,7 +9,7 @@ math:
 license: 
 hidden: false
 draft: false 
-categories: ["博客与建站"]
+categories: ["旧文归档"]
 tags: ["Hugo", "Stack", "Giscus"]
 ---
 
