@@ -184,13 +184,12 @@
   
       @include respond(lg) {
         max-width: 1280px;
-        --left-sidebar-max-width: 20%;
+        --left-sidebar-max-width: 15%;
         --right-sidebar-max-width: 30%;
       }
   
       @include respond(xl) {
         max-width: 1453px; //1536px;
-        --left-sidebar-max-width: 15%;
         --right-sidebar-max-width: 25%;
       }
     }
@@ -402,6 +401,26 @@
     }
   }
   
+  @include respond(lg) {
+    .main-container {
+      column-gap: 30px;
+
+      // 正文与右栏仍保留 40px 间距
+      > .right-sidebar {
+        margin-inline-start: 10px;
+      }
+    }
+
+    .left-sidebar {
+      --menu-icon-separation: 20px;
+
+      header { gap: 16px; }
+      header .site-meta { gap: 8px; }
+      .menu-social { gap: 16px; }
+      #main-menu { gap: 22px; }
+    }
+  }
+
   .related-contents {
     overflow-x: visible; //显示隐藏的图标
     padding-bottom: 15px;
