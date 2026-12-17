@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Pages on Ranch’s Planet</title>
+        <link>https://ranch007.github.io/page/</link>
+        <description>Recent content in Pages on Ranch’s Planet</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh</language>
+        <copyright>Ranch’s Planet</copyright>
+        <lastBuildDate>Tue, 15 Dec 2026 16:49:54 +0800</lastBuildDate><atom:link href="https://ranch007.github.io/page/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>关于</title>
+            <link>https://ranch007.github.io/about/</link>
+            <pubDate>Tue, 15 Oct 2024 00:00:00 +0000</pubDate>
+            <guid>https://ranch007.github.io/about/</guid>
+            <description>&lt;h2 id=&#34;关于本站&#34;&gt;关于本站&#xA;&lt;/h2&gt;&lt;p&gt;这里是 Ranch 的一方小天地，收纳一些日常所思、读书笔记和零星的感悟。这个小站用 &lt;a class=&#34;link&#34; href=&#34;https://gohugo.io/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;Hugo&lt;/a&gt; 和 &lt;a class=&#34;link&#34; href=&#34;https://stack.jimmycai.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;Stack&lt;/a&gt; 搭建，托管在 GitHub Pages 上。&lt;/p&gt;&#xA;&lt;p&gt;如果你是来找以前那些折腾电脑、搭博客的笔记，它们搬去了我的&lt;a class=&#34;link&#34; href=&#34;https://www.ranch007.top/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;技术博客&lt;/a&gt;。&lt;/p&gt;&#xA;&#xA;    &lt;blockquote&gt;&#xA;        &lt;p&gt;人生真正的意义在自己的心里，在独立性、明确的主体性上谈自己的人生。&lt;/p&gt;&#xA;&#xA;    &lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;关于本人&#34;&gt;关于本人&#xA;&lt;/h2&gt;&lt;p&gt;千禧年人，因为一部小说与计算机结缘。&lt;/p&gt;&#xA;&lt;p&gt;后来选了计算机专业，主要学计算机网络和路由与交换，也接触了 Linux 和 Python。&lt;del&gt;当时并不喜欢数通，却意外学得不错，后来发现可能是因为喜欢敲键盘。&lt;/del&gt;&lt;/p&gt;&#xA;&lt;p&gt;再后来又对网络安全感兴趣，时不时拾起来，学着学着又搁下了。说是入了门，自己总觉得才踏进去半只脚。心底那个“黑客”梦，未来某一天说不定还会重燃。&lt;/p&gt;&#xA;&lt;p&gt;看到好玩的开源项目，还是会点个 ⭐，下载下来折腾折腾。这是我解压放松的一种方式。&lt;/p&gt;&#xA;&lt;h2 id=&#34;这里会有什么&#34;&gt;这里会有什么&#xA;&lt;/h2&gt;&lt;p&gt;有时是读完一本书以后留下的几句话，有时是一件事过去很久，回头再看，才想明白的一点道理。趁着还记得，就写在这里。&lt;/p&gt;&#xA;&lt;p&gt;第一次来，可以从&lt;a class=&#34;link&#34; href=&#34;https://ranch007.github.io/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;首页&lt;/a&gt;随便翻翻。想按时间找文章，可以看看&lt;a class=&#34;link&#34; href=&#34;https://ranch007.github.io/archives/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;归档&lt;/a&gt;，也可以按&lt;a class=&#34;link&#34; href=&#34;https://ranch007.github.io/tags/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;标签&lt;/a&gt;浏览。&lt;/p&gt;&#xA;&lt;h2 id=&#34;如何联系我&#34;&gt;如何联系我&#xA;&lt;/h2&gt;&lt;p&gt;欢迎在文章下面评论，或者到&lt;a class=&#34;link&#34; href=&#34;https://ranch007.github.io/talk/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;留言板&lt;/a&gt;给我留言。你也可以发邮件给我。&lt;/p&gt;&#xA;&lt;h2 id=&#34;版权与转载&#34;&gt;版权与转载&#xA;&lt;/h2&gt;&lt;p&gt;除另有说明外，本站原创文章采用&lt;a class=&#34;link&#34; href=&#34;https://creativecommons.org/licenses/by-nc-nd/4.0/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;[署名—非商业性使用—禁止演绎 4.0 国际许可（CC BY-NC-ND 4.0）&lt;/a&gt;。&lt;/p&gt;&#xA;&lt;p&gt;转载时请注明出处并附上原文链接。如需商业使用或修改内容，请先联系我。&lt;/p&gt;&#xA;</description>
+        </item><item>
+            <title>归档</title>
+            <link>https://ranch007.github.io/archives/</link>
+            <pubDate>Tue, 15 Oct 2024 00:00:00 +0000</pubDate>
+            <guid>https://ranch007.github.io/archives/</guid>
+            <description></description>
+        </item><item>
+            <title>留言</title>
+            <link>https://ranch007.github.io/talk/</link>
+            <pubDate>Tue, 15 Oct 2024 00:00:00 +0000</pubDate>
+            <guid>https://ranch007.github.io/talk/</guid>
+            <description>&lt;p&gt;只有心灵相通的人，才有共鸣看人世间的潮起潮落&lt;br&gt;&#xA;只有灵魂相近的人，才能看到彼此内心深藏的美丽&lt;/p&gt;&#xA;</description>
+        </item><item>
+            <title>友链</title>
+            <link>https://ranch007.github.io/links/</link>
+            <pubDate>Tue, 15 Oct 2024 00:00:00 +0000</pubDate>
+            <guid>https://ranch007.github.io/links/</guid>
+            <description>&lt;h1 id=&#34;人生漫长转瞬即逝有人见尘埃有人见星辰&#34;&gt;&amp;ldquo;人生漫长转瞬即逝，有人见尘埃，有人见星辰&amp;rdquo;&lt;br&gt;&#xA;&lt;/h1&gt;</description>
+        </item><item>
+            <title>搜索</title>
+            <link>https://ranch007.github.io/search/</link>
+            <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+            <guid>https://ranch007.github.io/search/</guid>
+            <description></description>
+        </item></channel>
+</rss>
