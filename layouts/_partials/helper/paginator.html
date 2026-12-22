@@ -1,0 +1,13 @@
+{{- $result := slice -}}
+
+{{- if or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+    {{- $pages := partial "helper/pages.html" . -}}
+    {{- if .IsHome -}}
+        {{- /* 只过滤首页分页，归档、搜索和 RSS 仍使用完整文章列表。 */ -}}
+        {{- $archived := where $pages "Params.categories" "intersect" (slice "旧文归档") -}}
+        {{- $pages = $pages | complement $archived -}}
+    {{- end -}}
+    {{- $result = .Paginate $pages -}}
+{{- end -}}
+
+{{- return $result -}}
