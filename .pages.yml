@@ -22,17 +22,19 @@ content:
     filename: "{year}-{month}-{day}/{primary}/index.md"
     subfolders: true
     view:
-      primary: slug
+      primary: title
       fields: [title, date, categories, draft]
       sort: [date, title]
-      search: [title, slug, description, categories, tags]
+      search: [title, description, categories, tags]
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: 标题, type: string, required: true }
-      - { name: slug, label: 网址别名, type: string, required: true }
+      - name: body
+        label: 正文
+        type: rich-text
+        options: { media: posts_uploads }
+        description: 支持粘贴或拖入图片。归档后可在来源模式查看相对路径。
       - { name: description, label: 摘要, type: text }
-      - { name: date, label: 发布时间, type: date, required: true, options: { time: true, timezone: Asia/Shanghai, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
-      - { name: draft, label: 草稿（发布前关闭）, type: boolean, default: true }
       - name: image
         label: 文章封面
         type: image
@@ -48,17 +50,8 @@ content:
           value: "{title}"
           label: "{title}"
       - { name: tags, label: 标签, type: string, list: true }
-      - { name: math, label: 数学公式, type: boolean }
-      - { name: toc, label: 显示目录, type: boolean }
-      - { name: readingTime, label: 显示阅读时长, type: boolean }
-      - { name: comments, label: 允许评论（需开启全站评论）, type: boolean }
-      - { name: license, label: 授权协议, type: string }
-      - { name: hidden, label: 从列表隐藏, type: boolean }
-      - name: body
-        label: 正文
-        type: rich-text
-        options: { media: posts_uploads }
-        description: 支持粘贴或拖入图片。归档后可在来源模式查看相对路径。
+      - { name: date, label: 发布时间（默认北京时间）, type: date, required: true, options: { time: true, timezone: Asia/Shanghai, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
+      - { name: draft, label: 草稿（发布前关闭）, type: boolean, default: true }
 
   - name: pages
     label: 独立页面
