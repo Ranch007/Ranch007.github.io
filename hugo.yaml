@@ -1,153 +1,17 @@
 baseurl: https://ranch007.github.io
 locale: zh
 theme: hugo-theme-stack
-title:
-copyright: Ranch’s Planet
-
-# Theme i18n support
-# Available values: ar, bn, ca, de, el, en, es, fr, hu, id, it, ja, ko, nl, pt-br, th, uk, zh, zh-hant-hk, zh-hant-tw
+title: null
 DefaultContentLanguage: zh
-
-# Set hasCJKLanguage to true if DefaultContentLanguage is in [zh ja ko]
-# This will make .Summary and .WordCount behave correctly for CJK languages.
 hasCJKLanguage: true
-
-languages:
-  zh:
-    label: 简体中文
-    title: Ranch’s Planet
-    weight: 1
-
 services:
-  # Change it to your Disqus shortname before using
   disqus:
-    shortname: "hugo-theme-stack"
-  # GA Tracking ID
+    shortname: hugo-theme-stack
   googleAnalytics:
-    id:
-
-pagination:
-  pagerSize: 6
-
+    id: null
 permalinks:
   post: /p/:slug/
   page: /:slug/
-
-params:
-  mainSections:
-    - post
-  rssFullContent: true
-  favicon: img/planet.png
-  # favicon 现从 assets 目录读取，例如 assets/img/planet.png -> img/planet.png（不要加前导 /）
-
-  footer:
-    since: 2024
-    customText: 🤝 本博客仅记录个人学习与成长，不代表任何组织立场。如有疑问，欢迎交流指正！
-
-  dateFormat:
-    published: 2006-01-02
-    lastUpdated: 2006-01-02 15:04
-
-  sidebar:
-    displayName: Ranch
-    compact: false
-    emoji:
-    subtitle1: 自得欢喜，
-    subtitle2: 亦予人温柔
-
-    avatar: img/sidebar-avatar.jpg
-
-  article:
-    math: false
-    toc: true
-    readingTime: true
-    license:
-      enabled: true
-      default: 根据CC BY-NC-SA 4.0协议授权，转载请在留言板告知🔔
-
-  comments:
-    enabled: true
-    provider: giscus
-
-    giscus:
-      repo: Ranch007/Message-Boards
-      repoID: R_kgDOU2NFUQ
-      category: Announcements
-      categoryID: DIC_kwDOU2NFUc4DGyIT
-      mapping: pathname
-      strict: 0
-      lightTheme: light
-      darkTheme: dark_dimmed
-      reactionsEnabled: 1
-      emitMetadata: 0
-      inputPosition: top
-      lang: zh-CN
-      loading: lazy
-
-  widgets:
-    homepage:
-      - type: search
-      - type: archives
-        params:
-          limit: 5
-      - type: categories
-        params:
-          limit: 10
-      - type: tag-cloud
-        params:
-          limit: 10
-    page:
-      - type: toc
-
-  opengraph:
-    twitter:
-      # Your Twitter username
-      site:
-
-      # Available values: summary, summary_large_image
-      card: summary_large_image
-
-  colorScheme:
-    # Display toggle
-    toggle: true
-
-    # Available values: auto, light, dark
-    default: auto
-
-  imageProcessing:
-    thumbnail:
-      enabled: true
-    content:
-      enabled: false
-
-### Custom menu
-### See https://stack.jimmycai.com/config/menu
-### To remove about, archive and search page menu item, remove `menu` field from their FrontMatter
-menu:
-  main: []
-
-  social:
-    - identifier: github
-      name: Ranch's GitHub
-      url: https://github.com/Ranch007
-      weight: 1
-      params:
-        icon: brand-github
-
-    - identifier: email
-      name: Email
-      url: mailto:Ranch@ranch007.top
-      weight: 2
-      params:
-        icon: email
-
-    - identifier: rss
-      name: RSS
-      url: /index.xml
-      weight: 3
-      params:
-        icon: rss
-
 related:
   includeNewer: true
   threshold: 60
@@ -155,10 +19,8 @@ related:
   indices:
     - name: tags
       weight: 100
-
     - name: categories
       weight: 200
-
 markup:
   goldmark:
     extensions:
@@ -174,7 +36,6 @@ markup:
             - - \(
               - \)
     renderer:
-      ## Set to true if you have HTML content inside Markdown
       unsafe: true
   tableOfContents:
     endLevel: 4
@@ -188,11 +49,106 @@ markup:
     lineNos: true
     lineNumbersInTable: true
     tabWidth: 4
-
 frontmatter:
   lastmod:
     - :git
     - lastmod
     - :fileModTime
-
 enableGitInfo: true
+languages:
+  zh:
+    label: 简体中文
+    weight: 1
+    title: Ranch’s Planet
+copyright: Ranch’s Planet
+pagination:
+  pagerSize: 6
+params:
+  mainSections:
+    - post
+  widgets:
+    homepage:
+      - type: search
+      - type: archives
+        params:
+          limit: 5
+      - type: categories
+        params:
+          limit: 10
+      - type: tag-cloud
+        params:
+          limit: 10
+    page:
+      - type: toc
+  opengraph:
+    twitter:
+      site: null
+      card: summary_large_image
+  imageProcessing:
+    thumbnail:
+      enabled: true
+    content:
+      enabled: false
+  favicon: img/planet.png
+  rssFullContent: true
+  comments:
+    provider: giscus
+    giscus:
+      repo: Ranch007/Message-Boards
+      repoID: R_kgDOU2NFUQ
+      category: Announcements
+      categoryID: DIC_kwDOU2NFUc4DGyIT
+      mapping: pathname
+      strict: 0
+      lightTheme: light
+      darkTheme: dark_dimmed
+      reactionsEnabled: 1
+      emitMetadata: 0
+      inputPosition: top
+      lang: zh-CN
+      loading: lazy
+    enabled: true
+  dateFormat:
+    published: 2006-01-02
+    lastUpdated: 2006-01-02 15:04
+  sidebar:
+    displayName: Ranch
+    avatar: img/sidebar-avatar.jpg
+    emoji: null
+    subtitle1: 自得欢喜，
+    subtitle2: 亦予人温柔。
+    compact: false
+  colorScheme:
+    toggle: true
+    default: auto
+  article:
+    toc: true
+    readingTime: true
+    math: false
+    license:
+      enabled: true
+      default: 根据CC BY-NC-SA 4.0协议授权，转载请在留言板告知🔔
+  footer:
+    since: 2024
+    customText: 🤝 本博客仅记录个人学习与成长，不代表任何组织立场。如有疑问，欢迎交流指正！
+menu:
+  social:
+    - identifier: github
+      name: Ranch's GitHub
+      url: https://github.com/Ranch007
+      weight: 1
+      params:
+        icon: brand-github
+    - identifier: email
+      name: Email
+      url: mailto:Ranch@ranch007.top
+      weight: 2
+      params:
+        icon: email
+    - identifier: rss
+      name: RSS
+      url: /index.xml
+      weight: 3
+      params:
+        icon: rss
+  main: []
