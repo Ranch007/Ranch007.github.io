@@ -31,7 +31,7 @@ content:
       - { name: title, label: 标题, type: string, required: true }
       - { name: slug, label: 网址别名, type: string, required: true }
       - { name: description, label: 摘要, type: text }
-      - { name: date, label: 发布时间, type: date, required: true, options: { time: true } }
+      - { name: date, label: 发布时间, type: date, required: true, options: { time: true, timezone: Asia/Shanghai, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
       - { name: draft, label: 草稿（发布前关闭）, type: boolean, default: true }
       - name: image
         label: 文章封面
