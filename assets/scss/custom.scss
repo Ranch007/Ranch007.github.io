@@ -624,6 +624,11 @@ kbd {
   gap: 6px; // 图标与文字之间收紧
 }
 
+// 文章目录保留层级缩进，隐藏无序列表圆点
+.toc-nav ul {
+  list-style: none;
+}
+
 // 配色切换：日月图标与文字按当前配色互斥显示
 #dark-mode-toggle {
   .icon-tabler-moon-stars {
