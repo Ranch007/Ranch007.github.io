@@ -1,9 +1,9 @@
 ---
-title: "读书笔记"
-slug: "读书笔记"
+title: "眼界认知"
+slug: "眼界认知"
 weight: 1
 description:
-image: cover.png
+image: cover.jpg
 style:
  background: "#2a9d8f"
  color: "#fff"

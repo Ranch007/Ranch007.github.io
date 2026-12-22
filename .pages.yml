@@ -102,7 +102,8 @@ content:
     subfolders: true
     view:
       primary: slug
-      fields: [title, weight, description]
+      fields: [title, image, weight, description]
+      search: [title, slug, description]
       sort: [weight, title]
       default: { sort: weight, order: asc }
     fields:
@@ -110,7 +111,10 @@ content:
       - { name: slug, label: 目录名, type: string, required: true }
       - { name: weight, label: 排序权重, type: number }
       - { name: description, label: 简介, type: text }
-      - { name: image, label: 封面路径, type: string }
+      - name: image
+        label: 分类封面文件名
+        type: string
+        description: 填写当前分类目录下的图片文件名（如 cover.jpg 或 cover.png），保留原扩展名。
       - name: style
         label: 样式
         type: object

@@ -11,7 +11,7 @@ comments: false
 ---
 ## 关于本站
 
-这里是 Ranch 的一方小天地，收纳一些日常所思、读书笔记和零星的感悟。这个小站用 [Hugo](https://gohugo.io/) 和 [Stack](https://stack.jimmycai.com/) 搭建，托管在 GitHub Pages 上。
+这里是 Ranch 的一方小天地，记录日常所思和零星感悟，也聊聊那些让我开阔眼界、改变看法的事。这个小站用 [Hugo](https://gohugo.io/) 和 [Stack](https://stack.jimmycai.com/) 搭建，托管在 GitHub Pages 上。
 
 如果你是来找以前那些折腾电脑、搭博客的笔记，它们搬去了我的[技术博客](https://www.ranch007.top/)。
 
