@@ -3,6 +3,7 @@ title: 《美利坚2026》
 description: 胡宗宪虽然回来了，可清流与严党之争、国库里的烂账，一点都没有消失。缰绳也还攥在手里。
 categories:
   - 眼界认知
+tags: []
 date: 2026-12-22T19:35:00+08:00
 draft: false
 ---
@@ -34,5 +35,3 @@ AI 算力产业链是美国当下最重要的产业根基，如同东南财赋�
 > 政治的艺术是妥协，但妥协保的是大局，不是胡宗宪。
 
 各方可以暂时妥协、维持合作，目的是保住整个 AI 产业大局；一旦大局需要牺牲他，他依然会是被舍弃的那一个——对应历史上胡宗宪的结局：被朝廷倚重，最后也没能善终。
-
-![image.png](https://www.ranch007.top/api/blob/images/1b207bfb7e2cb589b7f0b939aeb557038870d49e.png#blurhash=LKQTM-x%5D%7EV-%3BxusoozWB%3FGkBM%7Cof&width=989&height=1321)
