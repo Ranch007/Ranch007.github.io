@@ -1,0 +1,33 @@
+{{- $tags := .Context.Site.Taxonomies.tags -}}
+{{- $items := slice -}}
+{{- /* 先扣除归档文章，再按剩余篇数排序、截取，避免旧标签占用名额。 */ -}}
+{{- range $tags.Alphabetical -}}
+    {{- $pages := .Pages -}}
+    {{- $archived := where $pages "Params.categories" "intersect" (slice "旧文归档") -}}
+    {{- $count := sub (len $pages) (len $archived) -}}
+    {{- if gt $count 0 -}}
+        {{- $items = $items | append (dict "Page" .Page "Count" $count) -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if $items -}}
+    {{- $limit := default 10 .Params.limit -}}
+    {{- $title := default (T "widget.tagCloud.title") .Params.title -}}
+    <section class="widget tagCloud">
+        <div class="widget-icon">
+            {{ partial "helper/icon" (default "tag" .Params.icon) }}
+        </div>
+        <h2 class="widget-title section-title">
+            {{ if and (ne .Params.showLink false) $tags.Page }}
+                <a href="{{ $tags.Page.RelPermalink }}">{{ $title }}</a>
+            {{ else }}
+                {{ $title }}
+            {{ end }}
+        </h2>
+        <div class="tagCloud-tags">
+            {{ range first $limit (sort $items "Count" "desc") }}
+                <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+            {{ end }}
+        </div>
+    </section>
+{{- end -}}
