@@ -9,7 +9,7 @@
         {{ now.Format "2006" }} {{ default .Site.Title .Site.Copyright }}
     </section>
 
-    <span id="timeDate">载入天数...</span><span id="times">载入时分秒...</span>
+    <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span>
     <script language="javascript">
         var now = new Date();
         function createtime(){
@@ -34,7 +34,7 @@
                 snum = "0" + snum;
             }
 
-            document.getElementById("timeDate").innerHTML = `本站已稳定运行<span style="color: lightblue;">${dnum}</span> 天`;
+            document.getElementById("timeDate").innerHTML = `本站已稳定运行 <span style="color: lightblue;">${dnum}</span> 天`;
             document.getElementById("timeDate").style.color = "gray";
             document.getElementById("times").innerHTML = `<span style="color: lightblue;">${hnum}</span> 小时 <span style="color: lightblue;">${mnum}</span> 分 <span style="color: lightblue;">${snum}</span> 秒`;
             document.getElementById("times").style.color = "gray";
