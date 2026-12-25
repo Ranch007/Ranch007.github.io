@@ -4,7 +4,7 @@
 
 ## 更新日志
 
-- **2026-12-25** 新增每周依赖更新提醒。标签云排除「旧文归档」，收紧目录缩进，Pages CMS 摘要移至正文前。
+- **2026-12-25** 新增每周依赖提醒和手动升级，构建通过后自动创建 PR。标签云排除旧文，收紧目录缩进，Pages CMS 摘要移至正文前。
 - **2026-12-22** 首页隐藏「旧文归档」文章。「读书笔记」更名为「眼界认知」，与「旧文归档」互换封面。精简 Pages CMS，修复日期格式。目录仅保留 H2、H3，去掉编号和圆点。
 - **2026-12-17** 调整侧栏间距和头像，重整分类，将 2024 年的 11 篇文章归入「旧文归档」。
 - **2026-12-16** 将站名改为 Ranch’s Planet，换用笑脸星球图标。
@@ -98,7 +98,15 @@ git push origin main
 
 [Check blog updates](.github/workflows/check-updates.yml) 每周一北京时间 09:00 检查 Hugo、Stack 和 Dart Sass 的最新稳定版。也可在 GitHub 的 Actions → Check blog updates → Run workflow 中选择 `main` 手动检查。
 
-当前版本取自 [部署配置](.github/workflows/deploy.yaml) 和 Stack 子模块的 Git 标签。有新版时，工作流在 Issues 中创建或更新「博客依赖更新提醒」，附上发布说明链接。版本不变时保持静默，全部升级后在下次检查时关闭提醒。检查不会修改代码或触发部署。
+当前版本取自 [Hugo 和 Dart Sass 版本文件](.github/blog-versions.env) 和 Stack 子模块的 Git 标签。有新版时，工作流在 Issues 中创建或更新「博客依赖更新提醒」，附上发布说明链接。版本不变时保持静默，全部升级后在下次检查时关闭提醒。检查不会修改代码或触发部署。
+
+### 手动升级
+
+1. 在 Actions → [Update blog dependencies](.github/workflows/update-dependencies.yml) → Run workflow 选择 `main`，指定 Hugo、Stack、Dart Sass 或 `all`（全部）。
+2. 工作流选择最新稳定版，运行 Hugo 构建并检查首页是否包含文章。没有更新或测试失败时不会创建 PR。若测试期间 `main` 有更新，请重新运行。
+3. 在 Pull requests 查看草稿 PR 的版本差异和发布说明。确认页面布局及功能正常后，点击 Ready for review 并手动合并。合并到 `main` 后由现有部署工作流发布。
+
+工作流使用内置 `GITHUB_TOKEN`。仓库 Settings → Actions → General → Workflow permissions 中需允许 GitHub Actions 创建 PR。
 
 ## 分类与标签
 

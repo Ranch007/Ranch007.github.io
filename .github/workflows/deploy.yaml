@@ -45,14 +45,15 @@ jobs:
         - name: Compress Images
           run: python scripts/compress-images.py
 
+        - name: Read blog versions
+          run: cat .github/blog-versions.env >> "$GITHUB_ENV"
+
         - name: Setup Hugo
           uses: peaceiris/actions-hugo@v3
           with:
-              hugo-version: "0.172.2"
+              hugo-version: ${{ env.HUGO_VERSION }}
 
         - name: Install Dart Sass
-          env:
-            SASS_VERSION: "1.109.0"
           run: |
             curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tar.gz"
             tar -xzf "$RUNNER_TEMP/sass.tar.gz" -C "$RUNNER_TEMP"

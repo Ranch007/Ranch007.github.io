@@ -1,0 +1,97 @@
+name: Update blog dependencies
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: 升级到最新稳定版
+        type: choice
+        options: [all, Hugo, Stack, Dart Sass]
+        default: all
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: blog-dependency-upgrade
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      plan: ${{ steps.resolve.outputs.plan }}
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+      - id: resolve
+        name: Resolve stable versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          python3 scripts/update_dependencies.py
+          cat .github/blog-versions.env >> "$GITHUB_ENV"
+      - uses: peaceiris/actions-hugo@v3
+        if: steps.resolve.outputs.plan
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+      - name: Build and verify homepage
+        if: steps.resolve.outputs.plan
+        run: |
+          curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tar.gz"
+          tar -xzf "$RUNNER_TEMP/sass.tar.gz" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/dart-sass:$PATH"
+          sass --version
+          hugo version
+          python3 scripts/bundle_images.py
+          hugo --destination "$RUNNER_TEMP/site"
+          grep -qi '<article' "$RUNNER_TEMP/site/index.html"
+
+  propose:
+    needs: test
+    if: needs.test.outputs.plan != ''
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Reproduce tested versions
+        env:
+          TESTED_PLAN: ${{ needs.test.outputs.plan }}
+        run: python3 scripts/update_dependencies.py
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "::error::main 已更新，请重新运行升级检查。"
+            exit 1
+          fi
+          git add -- .github/blog-versions.env themes/hugo-theme-stack
+          tree=$(git write-tree)
+          branch="codex/blog-deps-$tree"
+          existing=$(gh pr list --base main --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing" ]; then
+            echo "已有相同升级 PR $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "升级博客依赖"
+          git push origin "HEAD:refs/heads/$branch"
+          echo >> "$RUNNER_TEMP/updates.md"
+          echo "[Hugo 构建和首页文章检查通过]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)。合并前请检查主题兼容性。" >> "$RUNNER_TEMP/updates.md"
+          gh pr create --draft --base main --head "$branch" --title "升级博客依赖" --body-file "$RUNNER_TEMP/updates.md" | tee -a "$GITHUB_STEP_SUMMARY"

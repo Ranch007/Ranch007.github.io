@@ -19,23 +19,26 @@ def version(tag):
     return tuple(map(int, tag.removeprefix("v").split(".")))
 
 
-def report():
-    deploy = Path(".github/workflows/deploy.yaml").read_text(encoding="utf-8")
+PINS = Path(".github/blog-versions.env")
+REPOS = {"Hugo": "gohugoio/hugo", "Stack": "CaiJimmy/hugo-theme-stack", "Dart Sass": "sass/dart-sass"}
 
-    def pin(key):
-        value, = re.findall(rf"""^\s*{key}:\s*["']?([\w.+-]+)""", deploy, re.M)
-        return value
 
+def installed():
+    pins = dict(line.split("=", 1) for line in PINS.read_text().splitlines())
     stack = run("git", "-C", "themes/hugo-theme-stack", "describe", "--tags", "--exact-match")
+    return {"Hugo": pins["HUGO_VERSION"], "Stack": stack, "Dart Sass": pins["SASS_VERSION"]}
+
+
+def latest_tag(repo):
+    return json.loads(run("gh", "api", f"repos/{repo}/releases/latest"))["tag_name"]
+
+
+def report():
     rows = []
     pending = False
-    for name, repo, current in [
-        ("Hugo", "gohugoio/hugo", pin("hugo-version")),
-        ("Stack", "CaiJimmy/hugo-theme-stack", stack),
-        ("Dart Sass", "sass/dart-sass", pin("SASS_VERSION")),
-    ]:
-        latest = json.loads(run("gh", "api", f"repos/{repo}/releases/latest"))
-        tag = latest["tag_name"]
+    for name, current in installed().items():
+        repo = REPOS[name]
+        tag = latest_tag(repo)
         newer = version(tag) > version(current)
         pending |= newer
         status = "有更新" if newer else "无需升级"
