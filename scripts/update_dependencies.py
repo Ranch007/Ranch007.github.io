@@ -54,7 +54,7 @@ if __name__ == "__main__":
         Path(os.environ["RUNNER_TEMP"], "updates.md").write_text(body + "\n", encoding="utf-8")
     else:
         plan = resolve(current, os.environ["COMPONENT"])
-        summary = apply(current, plan) if plan else "所选组件无需升级。"
+        summary = f"待测试版本：{plan}" if plan else "所选组件无需升级。"
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             print(summary, file=f)
         if plan:

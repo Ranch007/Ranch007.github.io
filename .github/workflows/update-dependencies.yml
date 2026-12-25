@@ -19,9 +19,12 @@ jobs:
   test:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     outputs:
       plan: ${{ steps.resolve.outputs.plan }}
+      summary: ${{ steps.compare.outputs.summary }}
+      report: ${{ steps.report.outputs.artifact-url }}
+      site: ${{ steps.site.outputs.artifact-url }}
     env:
       TZ: Asia/Shanghai
     steps:
@@ -35,24 +38,59 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COMPONENT: ${{ inputs.component }}
-        run: |
-          python3 scripts/update_dependencies.py
-          cat .github/blog-versions.env >> "$GITHUB_ENV"
-      - uses: peaceiris/actions-hugo@v3
+        run: python3 scripts/update_dependencies.py
+      - uses: actions/setup-python@v6
         if: steps.resolve.outputs.plan
         with:
-          hugo-version: ${{ env.HUGO_VERSION }}
-      - name: Build and verify homepage
+          python-version: "3.12"
+      - name: Build both versions from identical content
         if: steps.resolve.outputs.plan
+        env:
+          TESTED_PLAN: ${{ steps.resolve.outputs.plan }}
+        shell: bash
         run: |
-          curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tar.gz"
-          tar -xzf "$RUNNER_TEMP/sass.tar.gz" -C "$RUNNER_TEMP"
-          export PATH="$RUNNER_TEMP/dart-sass:$PATH"
-          sass --version
-          hugo version
+          pip install pillow beautifulsoup4 playwright
+          python3 -m playwright install --with-deps chromium
           python3 scripts/bundle_images.py
-          hugo --destination "$RUNNER_TEMP/site"
-          grep -qi '<article' "$RUNNER_TEMP/site/index.html"
+          python3 scripts/compress-images.py
+          build() (
+            source .github/blog-versions.env
+            tools="$RUNNER_TEMP/tools-$1"
+            mkdir "$tools"
+            curl -fsSL --retry 3 "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$tools" hugo
+            curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$tools"
+            export PATH="$tools:$tools/dart-sass:$PATH"
+            sass --version
+            hugo version
+            HUGO_RESOURCEDIR="resources-$1" hugo --cacheDir "$RUNNER_TEMP/cache-$1" --destination "$RUNNER_TEMP/$1"
+            grep -qi '<article' "$RUNNER_TEMP/$1/index.html"
+          )
+          build before
+          python3 scripts/update_dependencies.py
+          build after
+      - id: compare
+        name: Compare files, test features and capture screenshots
+        if: steps.resolve.outputs.plan
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/report"
+          python3 scripts/compare_sites.py "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" "$RUNNER_TEMP/report" 2> >(tee "$RUNNER_TEMP/report/test.log" >&2) | tee "$RUNNER_TEMP/report/result.txt"
+          echo "summary=$(cat "$RUNNER_TEMP/report/result.txt")" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report/result.txt" "$RUNNER_TEMP/report/files.md" >> "$GITHUB_STEP_SUMMARY"
+      - id: report
+        if: always() && steps.compare.outcome != 'skipped' && steps.resolve.outputs.plan != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/report
+          retention-days: 14
+      - id: site
+        if: steps.resolve.outputs.plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-site-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/after
+          retention-days: 14
 
   propose:
     needs: test
@@ -74,6 +112,9 @@ jobs:
       - name: Open review PR
         env:
           GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ needs.test.outputs.summary }}
+          REPORT: ${{ needs.test.outputs.report }}
+          SITE: ${{ needs.test.outputs.site }}
         run: |
           if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
             echo "::error::main 已更新，请重新运行升级检查。"
@@ -93,5 +134,12 @@ jobs:
           git commit -m "升级博客依赖"
           git push origin "HEAD:refs/heads/$branch"
           echo >> "$RUNNER_TEMP/updates.md"
-          echo "[Hugo 构建和首页文章检查通过]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)。合并前请检查主题兼容性。" >> "$RUNNER_TEMP/updates.md"
+          {
+            echo "### 兼容性检查"
+            echo "新旧构建、首页过滤、标签云、目录、分类、归档及搜索检查通过。"
+            echo "$SUMMARY"
+            echo
+            echo "[差异报告与截图]($REPORT) · [新版站点]($SITE) · [运行记录]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo "附件保留 14 天。请审核差异后再合并。"
+          } >> "$RUNNER_TEMP/updates.md"
           gh pr create --draft --base main --head "$branch" --title "升级博客依赖" --body-file "$RUNNER_TEMP/updates.md" | tee -a "$GITHUB_STEP_SUMMARY"
