@@ -29,12 +29,12 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: 标题, type: string, required: true }
+      - { name: description, label: 摘要, type: text }
       - name: body
         label: 正文
         type: rich-text
         options: { media: posts_uploads }
         description: 支持粘贴或拖入图片。归档后可在来源模式查看相对路径。
-      - { name: description, label: 摘要, type: text }
       - name: image
         label: 文章封面
         type: image
