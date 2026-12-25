@@ -629,6 +629,32 @@ kbd {
   list-style: none;
 }
 
+// 侧栏目录只在有父标题时缩进，避免仅有三级标题时多留一层空白。
+.widget--toc #TableOfContents {
+  ul {
+    padding-inline: 0;
+  }
+
+  li {
+    margin-left: 0;
+    padding-inline: 0;
+  }
+
+  a {
+    display: block;
+    padding-inline: 1em;
+  }
+
+  li > a + ul {
+    padding-left: 1em;
+  }
+
+  li.active-class > a {
+    margin-left: 0;
+    padding-left: calc(1em - var(--heading-border-size));
+  }
+}
+
 // 配色切换：日月图标与文字按当前配色互斥显示
 #dark-mode-toggle {
   .icon-tabler-moon-stars {
