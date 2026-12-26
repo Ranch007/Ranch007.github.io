@@ -1,5 +1,5 @@
 ---
-title: "部署联动测试 67b544a"
+title: "部署联动测试 67b544a（改名验证）"
 slug: giscus-push-67b544a
 date: 2026-12-25T09:00:00+08:00
 comments: true
