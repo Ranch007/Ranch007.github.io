@@ -1,5 +1,5 @@
 ---
-title: "评论同步临时测试 92aa9e1"
+title: "评论同步改名验证 92aa9e1"
 slug: giscus-e2e-92aa9e1
 date: 2026-12-25T09:00:00+08:00
 comments: true
