@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   deploy:
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
     concurrency: deploy-main
     runs-on: ubuntu-latest
     steps:
@@ -81,7 +83,10 @@ jobs:
             fi
 
         - name: Record published source for Message-Boards
-          run: git rev-parse HEAD > public/giscus-revision.txt
+          id: source
+          run: |
+            git rev-parse HEAD > public/giscus-revision.txt
+            echo "revision=$(cat public/giscus-revision.txt)" >> "$GITHUB_OUTPUT"
 
         - name: Deploy Web
           uses: peaceiris/actions-gh-pages@v4
@@ -91,3 +96,47 @@ jobs:
               publish_dir: ./public
               force_orphan: true
               commit_message: auto deploy
+
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 6
+    concurrency:
+      group: notify-giscus
+      cancel-in-progress: true
+    env:
+      REVISION: ${{ needs.deploy.outputs.revision }}
+    steps:
+      - name: Confirm Pages serves the new revision
+        run: |
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          for attempt in {1..24}; do
+            live=$(curl -fsS --max-time 8 "https://ranch007.github.io/giscus-revision.txt?run=$GITHUB_RUN_ID-$attempt" || true)
+            if [[ "$live" == "$REVISION" ]]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::Published revision not visible. Retry this job after Pages finishes."
+          exit 1
+      - name: Notify Message-Boards
+        env:
+          DEPLOY_KEY: ${{ secrets.GISCUS_NOTIFY_KEY }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/notify_key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          curl -fsS --retry 3 https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
+          git clone --quiet git@github.com:Ranch007/Message-Boards.git boards
+          cd boards
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git show-ref --verify --quiet refs/remotes/origin/blog-published; then
+            git merge --no-commit --no-ff -s ours origin/blog-published
+          fi
+          echo "$REVISION" > published.txt
+          git add published.txt
+          git commit -m "Notify giscus of blog revision $REVISION"
+          git push origin HEAD:refs/heads/blog-published
