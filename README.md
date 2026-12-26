@@ -4,6 +4,7 @@
 
 ## 更新日志
 
+- **2026-12-26** 升级至 Hugo 0.173.1 和 Dart Sass 2.3.0，回归测试通过并完成部署（[PR #4](https://github.com/Ranch007/Ranch007.github.io/pull/4)）。
 - **2026-12-25** 启用 `main` 分支保护。新增每周依赖提醒和手动升级，PR 附文件差异、截图和功能检查结果。标签云排除旧文，收紧目录缩进，Pages CMS 摘要移至正文前。
 - **2026-12-22** 首页隐藏「旧文归档」文章。「读书笔记」更名为「眼界认知」，与「旧文归档」互换封面。精简 Pages CMS，修复日期格式。目录仅保留 H2、H3，去掉编号和圆点。
 - **2026-12-17** 调整侧栏间距和头像，重整分类，将 2024 年的 11 篇文章归入「旧文归档」。
@@ -36,7 +37,7 @@
 
 ## 环境准备
 
-1. 安装 [Hugo Extended](https://gohugo.io/installation/)（版本 ≥ 0.157.0，建议使用最新稳定版）
+1. 安装 [Hugo](https://gohugo.io/installation/) 和 [Dart Sass](https://sass-lang.com/install/)，确保命令行可运行 `hugo` 和 `sass`。建议与[部署版本](.github/blog-versions.env)保持一致，当前使用 Hugo 0.173.1、Dart Sass 2.3.0 和 Stack 4.0.4。
 2. 克隆仓库并初始化子模块：
 
 ```bash
