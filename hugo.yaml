@@ -98,7 +98,7 @@ params:
       repoID: R_kgDOU2NFUQ
       category: Announcements
       categoryID: DIC_kwDOU2NFUc4DGyIT
-      mapping: pathname
+      mapping: "og:title"
       strict: 0
       lightTheme: light
       darkTheme: dark_dimmed
